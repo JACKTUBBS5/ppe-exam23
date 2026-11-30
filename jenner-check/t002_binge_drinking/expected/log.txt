@@ -1,0 +1,75 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname ldata '.';
+NOTE: Library LDATA assigned path=..
+3          /* stand-in for the author's ldata.binge_drinking, rebuilt from Binge Drinking/binge_drinking.csv */
+4          data ldata.binge_drinking;
+5          infile datalines dsd truncover;
+6          input year male female var4;
+7          datalines;
+28         ;
+29         run;
+NOTE: DATA LDATA.BINGE_DRINKING
+
+NOTE: Processing inline DATALINES (20 lines)
+
+NOTE: The data set LDATA.BINGE_DRINKING has 20 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+30
+31         options center nodate pagesize=120 ls=80;
+NOTE: Option PAGESIZE changed to 120.
+NOTE: Option LS changed to 80.
+32
+33
+34
+35         title 'Binge Drinking US 18-25 by gender';
+36         data binge; set ldata.binge_drinking;
+37         drop var4; run;
+NOTE: DATA WORK.BINGE
+
+
+NOTE: There were 20 observations read from the data set LDATA.BINGE_DRINKING.
+NOTE: The data set WORK.BINGE has 20 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+38
+39         proc sgplot data=binge;
+40         scatter y=female x=year;
+41         reg y=female x=year;
+42         run;
+NOTE: PROC SGPLOT data=WORK.BINGE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+43
+44         proc sgplot data=binge;
+45         scatter y=male x=year;
+46         reg y=male x=year;
+47         run;
+NOTE: PROC SGPLOT data=WORK.BINGE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+48
+49         data new_binge; set binge;
+50         gender = 'male';   percent = male; output;
+51         gender = 'female'; percent = female; output;
+52         drop male female;
+53         run;
+NOTE: DATA WORK.NEW_BINGE
+
+
+NOTE: There were 20 observations read from the data set WORK.BINGE.
+NOTE: The data set WORK.NEW_BINGE has 40 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+54
+55         proc sgplot data=new_binge;
+56         scatter y=percent x=year;
+57         reg y=percent x=year/ group=gender;
+58         run;
+NOTE: PROC SGPLOT data=WORK.NEW_BINGE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot2.svg
