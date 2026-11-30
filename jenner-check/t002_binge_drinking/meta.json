@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_binge_drinking",
+  "source_file": "Binge Drinking/binge_drinking.sas",
+  "source_blob_sha": "acf641b047e7d80d6113a9ce84edb9971b09e451",
+  "source_commit": "77ea91eded301cf069b64b083b6f8cb04ea47880",
+  "notes": "Binge drinking trend scatter+regression plots; ldata.binge_drinking rebuilt from the CSV as inline datalines; libname line and trailing unterminated comment block removed."
+}

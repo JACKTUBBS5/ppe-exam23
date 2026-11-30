@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_cpr_survival",
+  "source_file": "CPRsurvival/CPRsurvival.sas",
+  "source_blob_sha": "598ce47f76174726ecfa8fd05961079e75726aac",
+  "source_commit": "77ea91eded301cf069b64b083b6f8cb04ea47880",
+  "notes": "CPR survival meta-study: merge, PROC MEANS quartiles by period, SGPLOT loess/histogram/vbox; libname line, trailing commented export block and final OHCA plot omitted."
+}

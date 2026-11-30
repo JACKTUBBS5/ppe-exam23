@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_candy",
+  "source_file": "Candy/candy.sas",
+  "source_blob_sha": "20bd1a709a76674f4324ce4e186e9f78455fa19e",
+  "source_commit": "77ea91eded301cf069b64b083b6f8cb04ea47880",
+  "notes": "Histogram/kernel density and scatter matrix of the candy rankings; ldata.candy rebuilt from Candy/candy.csv as inline datalines; libname line removed."
+}

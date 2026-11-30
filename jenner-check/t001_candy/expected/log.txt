@@ -1,0 +1,62 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname ldata '.';
+NOTE: Library LDATA assigned path=..
+3          /* stand-in for the author's ldata.candy, rebuilt from Candy/candy.csv */
+4          data ldata.candy;
+5          infile datalines dsd truncover;
+6          length Name $40;
+7          input Name $ win sugar price chocolate fruity caramel nuts nougat ricewafer hard bar pluribus;
+8          datalines;
+94         ;
+95         run;
+NOTE: DATA LDATA.CANDY
+
+NOTE: Processing inline DATALINES (85 lines)
+
+NOTE: The data set LDATA.CANDY has 85 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+96
+97         options center nodate pagesize=120 ls=80;
+NOTE: Option PAGESIZE changed to 120.
+NOTE: Option LS changed to 80.
+98
+99
+100        title2 "Halloween Candy";
+101        data candy; set ldata.candy;
+102        n=_n_;
+103        run;
+NOTE: DATA WORK.CANDY
+
+
+NOTE: There were 85 observations read from the data set LDATA.CANDY.
+NOTE: The data set WORK.CANDY has 85 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+104        proc contents varnum;  run;
+NOTE: PROC CONTENTS data=WORK.CANDY
+
+105        proc print data=candy; where n < 11; run;
+NOTE: PROC PRINT data=WORK.CANDY
+
+NOTE: PROC PRINT completed: 10 observations printed, 14 variables
+106
+107        proc sgplot data=candy;
+108        histogram win;
+109        density win/type=kernel;
+110        run;
+NOTE: PROC SGPLOT data=WORK.CANDY
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+111        proc sgscatter data=candy;
+112           matrix win sugar price/
+113              ellipse=(type=mean)
+114              diagonal=(histogram kernel);
+115        run;
+NOTE: PROC SGSCATTER data=WORK.CANDY
+
+NOTE: PROC SGSCATTER output written to: ./ods_output/sgscatter.svg
+116        quit;
